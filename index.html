@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberBasics | The midnight login</title>
+<style>
+body{background:#f4f5ef;color:#142e35;font:17px/1.55 system-ui;margin:5vh auto;padding:0 6%;max-width:700px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bccbc7;padding-bottom:18px}
+strong{font-size:22px}small{font:bold 13px monospace;color:#126553;letter-spacing:1px}
+h1{font-size:clamp(34px,6vw,52px);letter-spacing:-2px;line-height:1.1;margin:14px 0}
+main{margin:36px 0}article{background:#14343d;color:#ecfaff;padding:21px;border-radius:14px;margin:24px 0}
+article small{color:#88edc7}article p{margin:8px 0}
+button{font:inherit;background:white;color:inherit;border:1px solid #afbfba;border-radius:10px;padding:14px;cursor:pointer}
+main button{width:100%;text-align:left;margin-bottom:10px}
+main button:before{content:'→  ';color:#076951;font-weight:bold}
+button:hover,button:focus-visible{background:#d3f6e5;border-color:#076951}
+header button{padding:6px 12px;font-size:14px}li{margin-bottom:15px}
+</style>
+<header><strong>CyberBasics</strong><button onclick="start()">Restart case</button></header>
+<main aria-live="polite"></main>
+<footer>Fictional exercise · No real accounts or data</footer>
+<script src="case.js"></script>
+<script>
+const panel=document.querySelector('main')
+let historyLog
+function start(){
+  historyLog=[]
+  show('alert')
+}
+function add(tag,content,parent=panel){
+  const element=document.createElement(tag)
+  element.textContent=content
+  parent.append(element)
+  return element
+}
+function show(id){
+  panel.replaceChildren()
+  const step=steps[id]
+  add('small','CASE 01   /   '+(step?'DECISION 0'+(historyLog.length+1):'DEBRIEF'))
+  add('h1','The midnight login')
+  if(!step){
+    add('p','Review your decisions and try another route.')
+    const list=add('ol','')
+    for(const [action,,reason] of historyLog){
+      const item=add('li','',list)
+      add('b',action,item)
+      add('div',reason,item)
+    }
+    add('button','Try again').onclick=start
+    return
+  }
+  const report=add('article','')
+  add('small',step.source,report)
+  add('p',step.event,report)
+  add('h2',step.prompt)
+  for(const choice of step.options){
+    add('button',choice[0]).onclick=()=>{
+      historyLog.push(choice)
+      show(choice[1])
+      window.scrollTo(0,0)
+    }
+  }
+}
+start()
+</script>
+</html>
